@@ -9,11 +9,11 @@ Brief: [`docs/Evolving_Project_Settlement_Desk_Copilot.pdf`](docs/Evolving_Proje
 
 | Member | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 |
 |---|---|---|---|---|
-| M1 | Client Lead | Trust & Eval | Platform | Builder |
-| M2 | Architect | Client Lead | Trust & Eval | Platform |
-| M3 | Builder | Architect | Client Lead | Trust & Eval |
+| Akshay Bukka | Client Lead | Trust & Eval | Platform | Builder |
+| Rahul Kawadkar  | Architect | Client Lead | Trust & Eval | Platform |
+| Kairav Vishwakarma | Builder | Architect | Client Lead | Trust & Eval |
 | M4 | Platform | Builder | Architect | Client Lead |
-| M5 | Trust & Eval | Platform | Builder | Architect |
+| Vinod Zilpe | Trust & Eval | Platform | Builder | Architect |
 
 ## Layout
 
