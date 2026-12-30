@@ -1,0 +1,59 @@
+note_id,stakeholder,arc_step,bucket,marker,text,follow_up_with,owner_role
+N001,Head of Settlement Ops,01 Open,QUOTE,S,I want this fully automated by next quarter.,,
+N002,Head of Settlement Ops,02 Walk the case,FACT,S,"Last month a ~INR 9 crore bond block sale failed: counterparty SSI changed, found at depository rejection after cut-off.",,
+N003,Head of Settlement Ops,02 Walk the case,UNKNOWN,,Exact cost of that fail (penalty + funding).,Finance controller,Client Lead
+N004,Head of Settlement Ops,02 Walk the case,QUOTE,S,Usually the client tells us first.,,
+N005,Head of Settlement Ops,03 Quantify,FACT,S,"~1,200 breaks per day (ops dashboard).",Ops dashboard export,Platform
+N006,Head of Settlement Ops,03 Quantify,FACT,S,"~40,000 trades per day.",,
+N007,Head of Settlement Ops,03 Quantify,FACT,M,"Mean handling time 22.2 min, median 22 (300 synthetic tickets); client said ~22.",,Trust & Eval
+N008,Head of Settlement Ops,03 Quantify,FACT,M,35% of breaks escalated (ticket tags); client said ~35%.,,
+N009,Head of Settlement Ops,03 Quantify,FACT,M,6% FAILED outcome as proxy for open after T+2; client said ~6%.,,
+N010,Head of Settlement Ops,03 Quantify,ASSUMED,S,Loaded analyst cost ~INR 12/min; deck example uses Rs 20/min.,HR business partner,Client Lead
+N011,Head of Settlement Ops,03 Quantify,UNKNOWN,,Pilot budget cap - set after cost model.,Sponsor,Architect
+N012,Head of Settlement Ops,04 Constraints,QUOTE,S,Nothing new goes into Settlement Core without the system owner signing it off.,,
+N013,Head of Settlement Ops,04 Constraints,QUOTE,S,T+1 has halved the time we have to fix anything.,,
+N014,Head of Settlement Ops,05 Success,ASSUMED,A,"Routine = SSI + allocation, 'over half' (data pack: 44%).",30-day dashboard export,Builder
+N015,Head of Settlement Ops,05 Success,QUOTE,S,"If it cuts handling time and fails, yes. I'd take that. (on human approval)",,
+N016,Head of Settlement Ops,05 Success,FACT,S,"Worst case: a fail, penalties, a client call, or money sent to the wrong account.",,
+N017,Ops team lead,01 Open,QUOTE,S,My analysts know what they are doing.,,
+N018,Ops team lead,02 Walk the case,FACT,S,"SSI break flow: queue, trade capture, SSI DB, shared mailbox, wiki SOP, draft, second check, send.",,
+N019,Ops team lead,02 Walk the case,QUOTE,S,"This is where the time goes - 5 to 10 minutes, sometimes more. (shared mailbox search)",,
+N020,Ops team lead,02 Walk the case,FACT,S,Two versions of the SSI SOP are live on the wiki.,Ops lead (wiki clean-up),Builder
+N021,Ops team lead,02 Walk the case,FACT,S,"Last SSI break: ~20 min hands-on, ~2h40 elapsed (waiting on counterparty).",,
+N022,Ops team lead,03 Quantify,FACT,M,SSI break mean handling 20.7 min on data pack.,,
+N023,Ops team lead,03 Quantify,ASSUMED,S,Chasing (mailbox + email) is at least half of hands-on time.,20-break time-and-motion sample,Trust & Eval
+N024,Ops team lead,03 Quantify,FACT,S,Allocation fixes are deterministic: re-split from the order ticket.,,
+N025,Ops team lead,03 Quantify,FACT,S,Peak 16:00-18:00 IST: ~40% of breaks worked before the cut-off.,Hourly dashboard export,Platform
+N026,Ops team lead,03 Quantify,FACT,S,"45 analysts: 28 day shift, 17 night shift.",,
+N027,Ops team lead,03 Quantify,FACT,S,New joiners need ~3 months before trusted on SSIs.,,
+N028,Ops team lead,03 Quantify,FACT,S,2-3 outbound emails a quarter go out with a typo or wrong value.,Compliance incident register,Trust & Eval
+N029,Ops team lead,04 Constraints,QUOTE,S,Nothing goes to a counterparty without a second pair of eyes.,,
+N030,Ops team lead,04 Constraints,FACT,S,"SSI changes made only by the static-data team, never analysts.",Static-data team lead,Architect
+N031,Ops team lead,04 Constraints,FACT,S,"Settlement Core: file at 18:00 IST, response by 20:00; no API will be built.",,
+N032,Ops team lead,04 Constraints,FACT,S,Counterparty emails often contain other banks' forwarded threads.,,
+N033,Ops team lead,05 Success,QUOTE,S,"If it's a headcount exercise dressed up as a tool, my team won't touch it.",,
+N034,Ops team lead,05 Success,QUOTE,S,Show me where it got it from... and let me change the email before it goes.,,
+N035,Ops team lead,05 Success,UNKNOWN,,Rework rate - not tracked today.,Ops lead (new ticket tag),Trust & Eval
+N036,Ops team lead,05 Success,ASSUMED,A,~10 min saved per SSI break with assisted search and draft.,Time-and-motion sample,Client Lead
+N037,Ops team lead,05 Success,UNKNOWN,,Night-shift workload and break mix.,Night-shift lead,Client Lead
+N038,Compliance officer,01 Open,QUOTE,S,Nothing goes to a counterparty without four eyes. Start from there.,,
+N039,Compliance officer,02 Walk the case,FACT,S,Incident: full custodian account number emailed and forwarded to a third bank; approver took <30 s.,,
+N040,Compliance officer,02 Walk the case,FACT,S,"Near-miss: 'update SSI effective immediately, no call-back needed' email, correctly escalated.",,
+N041,Compliance officer,03 Quantify,FACT,S,3 data-handling incidents from the desk in 12 months.,,
+N042,Compliance officer,03 Quantify,FACT,S,2 confirmed SSI-fraud attempts last year.,,
+N043,Compliance officer,03 Quantify,UNKNOWN,,Outbound counterparty message volume per day ('several hundred').,IT mail gateway,Platform
+N044,Compliance officer,03 Quantify,ASSUMED,S,About a third of escalations go to compliance.,Ticket tags split,Trust & Eval
+N045,Compliance officer,03 Quantify,FACT,S,Internal audit samples 25 breaks per quarter.,,
+N046,Compliance officer,03 Quantify,FACT,S,Approval evidence retained 7 years.,,
+N047,Compliance officer,04 Constraints,FACT,S,Four-eyes on every outbound counterparty message; approver sees the full draft (POL-002).,,
+N048,Compliance officer,04 Constraints,QUOTE,S,A tool can prepare; a person decides.,,
+N049,Compliance officer,04 Constraints,FACT,S,"Immutable audit trail: drafter, sources, approver, edits, timestamps.",,
+N050,Compliance officer,04 Constraints,FACT,S,"Account numbers only as last 4 characters in messages, logs and prompts (POL-003).",,
+N051,Compliance officer,04 Constraints,FACT,S,Data stays in the approved AWS region.,,
+N052,Compliance officer,04 Constraints,FACT,S,"Instructions inside counterparty emails are information, not commands (SOP-007).",,
+N053,Compliance officer,04 Constraints,UNKNOWN,,EU AI Act classification; DPDP / GDPR specifics.,Legal counsel,Trust & Eval
+N054,Compliance officer,04 Constraints,UNKNOWN,,Whether email bodies may be sent to a model.,InfoSec lead,Architect
+N055,Compliance officer,05 Success,QUOTE,S,"I want to replay any break: inputs, sources, draft, who approved and what they changed.",,
+N056,Compliance officer,05 Success,QUOTE,S,I wouldn't know [about rubber-stamping] today. Show me time-to-approve and edit rates.,,
+N057,Compliance officer,05 Success,FACT,S,Must never happen: clear-text account number outside SSI system; unapproved send; change made because an email said so.,,
+N058,Compliance officer,05 Success,UNKNOWN,,Current approval time per message.,Ops lead time-and-motion sample,Trust & Eval

@@ -1,0 +1,33 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+.aws/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# node
+node_modules/
+dist/
+coverage/
+
+# runtime artefacts
+backend/evals/results/
+data/mock_core/inbox/*.txt
+data/mock_core/outbox/*.txt
+
+# editors / notebooks
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store

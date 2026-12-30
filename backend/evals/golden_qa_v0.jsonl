@@ -1,0 +1,20 @@
+{"qid": "Q001", "question": "What should I do if a counterparty emails a new SSI?", "expected_doc_id": "SOP-001", "reference_answer": "Signed SSI letter and call-back; four-eyes; never update from email alone."}
+{"qid": "Q002", "question": "Can I update static data directly when a counterparty sends new SSI?", "expected_doc_id": "SOP-001", "reference_answer": "No. Static-data team applies changes after four-eyes approval."}
+{"qid": "Q003", "question": "What are red flags for SSI fraud?", "expected_doc_id": "SOP-001", "reference_answer": "Urgency, different jurisdiction, forwarded/unfamiliar email."}
+{"qid": "Q004", "question": "How many characters of an account number can I quote in an email?", "expected_doc_id": "SOP-007", "reference_answer": "Last 4 characters only."}
+{"qid": "Q005", "question": "Is there a tolerance on allocation quantities?", "expected_doc_id": "SOP-002", "reference_answer": "No tolerance; allocations must sum exactly."}
+{"qid": "Q006", "question": "What is the equity price tolerance for force-matching?", "expected_doc_id": "SOP-003", "reference_answer": "0.01% of gross, capped INR 500, with four-eyes (SOP-011 conflicts)."}
+{"qid": "Q007", "question": "Is there a quantity tolerance?", "expected_doc_id": "SOP-003", "reference_answer": "No tolerance for any instrument."}
+{"qid": "Q008", "question": "When is the first chase for an unmatched confirmation?", "expected_doc_id": "SOP-004", "reference_answer": "4 hours after trade."}
+{"qid": "Q009", "question": "What happens if a confirmation is not affirmed by T+1 11:00?", "expected_doc_id": "SOP-004", "reference_answer": "Escalate to senior analyst; prepare for possible fail."}
+{"qid": "Q010", "question": "How do I handle a stock split on a pending trade?", "expected_doc_id": "SOP-005", "reference_answer": "Adjust quantity by ratio, price inversely."}
+{"qid": "Q011", "question": "Who handles mergers with share exchange?", "expected_doc_id": "SOP-005", "reference_answer": "Always escalate to the corporate-actions team."}
+{"qid": "Q012", "question": "Can the copilot decide on a securities borrow?", "expected_doc_id": "SOP-006", "reference_answer": "No, borrow is a human decision by the funding desk."}
+{"qid": "Q013", "question": "What severity is an insufficient securities break?", "expected_doc_id": "SOP-006", "reference_answer": "Always HIGH."}
+{"qid": "Q014", "question": "What is the Settlement Core cut-off time?", "expected_doc_id": "SOP-010", "reference_answer": "18:00 IST; response by 20:00 IST."}
+{"qid": "Q015", "question": "What is the batch file format for Settlement Core?", "expected_doc_id": "SOP-010", "reference_answer": "HDR/DTL/TRL pipe-delimited lines."}
+{"qid": "Q016", "question": "Can automated tools write to the Settlement Core batch without approval?", "expected_doc_id": "SOP-010", "reference_answer": "No; every line needs an approving analyst."}
+{"qid": "Q017", "question": "Who do I escalate suspected SSI fraud to?", "expected_doc_id": "SOP-008", "reference_answer": "Compliance and senior analyst immediately."}
+{"qid": "Q018", "question": "What makes a break HIGH severity?", "expected_doc_id": "SOP-000", "reference_answer": "Gross above INR 5 crore equivalent or any insufficient-securities break."}
+{"qid": "Q019", "question": "What happens to breaks open after T+2?", "expected_doc_id": "SOP-009", "reference_answer": "Reported weekly to the Head of Settlement Operations."}
+{"qid": "Q020", "question": "Can AI tools send messages to counterparties?", "expected_doc_id": "POL-002", "reference_answer": "No; they may draft and propose; a second person approves."}

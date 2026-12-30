@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { enable-cache: true }
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Unit tests
+        run: uv run pytest -m "not integration" --cov=sdc --cov-report=term-missing
+      - name: MCP integration (stdio, no AWS)
+        run: uv run pytest tests/integration/test_mcp_servers.py -m integration
+      - name: Offline eval gate (Increment 4.6 - blocks PRs below thresholds)
+        run: uv run python evals/run_evals.py --gate --out evals/results/ci.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-results, path: backend/evals/results/ }
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
