@@ -61,6 +61,15 @@
 - *Against:* splits, bonuses and dividends follow a fixed formula (SOP-005 §2.3). If notices extract reliably, a rung 3 workflow could do more for those events and cut the escalation rate (O5).
 - *How we will settle it:* label the 29 CA tickets in the data pack by event type. If most are split / bonus / dividend with clean dates and ratios, move CA to rung 3 for those events and keep rung 2 for mergers and rights issues. **Owner:** AI Builder · **By:** Day 5 matrix.
 
+**First pass on the data pack (M, 29 CA tickets, labelled by the event named in the description):**
+
+| Event group | Tickets | Escalated | SOP-005 path |
+|---|---|---|---|
+| Formulaic: bonus 1:1 (7), cash dividend (7), 2-for-1 split (3) | **17 (59%)** | 8 (47%) | §2.3 fixed formula |
+| Rights issue (6), merger with share exchange (6) | 12 (41%) | 9 (75%) | §2.4-2.5 always escalate |
+
+The event type is stated plainly in every ticket, and `data/corporate_actions.csv` has it as a structured `event` field. So extraction looks easy for the formulaic majority. **Proposed revision:** a **split placement**, with rung 3 (workflow) for bonus, dividend and split and rung 2 (cited KB answer) for rights and mergers. Before adopting it, confirm that the real notices are as clean as the synthetic ones.
+
 Runner-up: **SSI mismatch at rung 3**. It depends on assumption A8 (mailbox access) and on finding the thread in one retrieval step.
 
 ## What this means for the Day 5 options matrix

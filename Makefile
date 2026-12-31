@@ -1,4 +1,4 @@
-.PHONY: setup data backend frontend test lint fmt evals mcp-trade mcp-ssi
+.PHONY: setup data data-v2 backend frontend test lint fmt evals mcp-trade mcp-ssi
 
 setup:            ## install backend (uv) + frontend (npm) deps
 	cd backend && uv sync
@@ -6,6 +6,9 @@ setup:            ## install backend (uv) + frontend (npm) deps
 
 data:             ## regenerate the synthetic data pack (deterministic, seed 42)
 	cd backend && uv run python scripts/generate_synthetic_data.py
+
+data-v2:          ## build data/synthetic_v2: ~40k trades, ~1.2k breaks profiled from data/ (seed 2026)
+	cd backend && uv run python scripts/generate_synthetic_v2.py
 
 backend:          ## run FastAPI on :8000
 	cd backend && uv run uvicorn sdc.api.main:app --reload --port 8000

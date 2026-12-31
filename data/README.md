@@ -15,6 +15,7 @@
 | `policies/*.md` | 4 | settlement cycle, four-eyes, data classification, responsible AI |
 | `training/triage_{train,val,test}.jsonl` | 210/45/45 | labelled triage examples in Bedrock `bedrock-conversation-2024` format (few-shot, classifier, or fine-tuning) |
 | `mock_core/inbox`, `outbox` | - | mock Settlement Core drop / response folders |
+| `synthetic_v2/` | ~40k trades / ~1.2k breaks | **v2 pack** profiled from this pack plus the discovery facts: SSI history, ageing, escalation routing. `make data-v2`, see [`synthetic_v2/README.md`](synthetic_v2/README.md) |
 | `confirmations/` | - | TODO: confirmation PDFs for Textract/Bedrock extraction |
 
 Break-type mix follows the brief: SSI 28%, allocation 20%, price/qty 17%, unmatched 15%, insufficient 11%, CA 9%.
